@@ -1,0 +1,55 @@
+.game-start { width: min(440px, 100%); text-align: center; }
+.game-start-mark { margin-bottom: 9px; color: var(--purple); font-size: 31px; }
+.game-start h2 { margin: 0 0 7px; font: 600 25px var(--display); letter-spacing: -.7px; }
+.game-start p { margin: 0 auto 17px; max-width: 360px; color: #a29ca9; font-size: 12px; line-height: 1.6; }
+.game-start .button { margin-top: 5px; min-width: 130px; }
+.game-mini-note { display: block; margin-top: 13px; color: #77717f; font: 9px var(--mono); }
+.game-status { min-height: 22px; margin-top: 9px; color: #aaa3b1; font: 10px var(--mono); text-align: center; }
+.play-area { width: 100%; display: flex; flex-direction: column; align-items: center; justify-content: center; }
+.canvas-game { display: block; max-width: 100%; touch-action: none; background: #0e0c13; border: 1px solid #393241; }
+.game-grid-board { display: grid; gap: 6px; touch-action: manipulation; }
+.tile { border: 1px solid #3a3442; background: #211d28; color: var(--text); display: grid; place-items: center; font: 600 18px var(--display); }
+.tile:disabled { cursor: default; opacity: .78; }
+.game-controls { display: flex; flex-wrap: wrap; justify-content: center; gap: 7px; margin-top: 12px; }
+.game-controls button { min-width: 39px; min-height: 39px; border: 1px solid #484050; background: #211d28; color: var(--text); font-size: 15px; touch-action: manipulation; }
+.game-controls button:active { background: #40344f; }
+.touch-pad { display: grid; grid-template-columns: repeat(3, 43px); grid-template-rows: repeat(2, 38px); gap: 4px; margin-top: 8px; }
+.touch-pad button { border: 1px solid #484050; background: #211d28; color: white; font-size: 15px; touch-action: manipulation; }
+.number-pad { display: grid; grid-template-columns: repeat(5, 42px); gap: 6px; margin-top: 10px; }
+.number-pad button { height: 37px; border: 1px solid #484050; background: #211d28; touch-action: manipulation; }
+.color-swatches { display: grid; grid-template-columns: repeat(2, minmax(95px, 150px)); gap: 9px; }
+.color-swatches button { height: 90px; border: 1px solid #fff3; touch-action: manipulation; }
+.sequence-pad { display: grid; grid-template-columns: repeat(2, minmax(100px, 145px)); gap: 9px; }
+.sequence-pad button { height: 90px; border: 1px solid #fff3; opacity: .75; touch-action: manipulation; }
+.sequence-pad button.lit { opacity: 1; filter: brightness(1.7); box-shadow: 0 0 24px currentColor; }
+.reaction-field { width: min(430px, 100%); min-height: 235px; display: grid; place-items: center; border: 1px solid #423a4b; background: #1a1621; color: #ddd6e8; text-align: center; touch-action: manipulation; }
+.reaction-field.waiting { background: #672e39; }
+.reaction-field.ready { background: #27734e; }
+.reaction-field p { max-width: 300px; padding: 15px; font: 600 20px var(--display); }
+.target-field { position: relative; width: min(500px, 100%); height: 270px; overflow: hidden; border: 1px solid #423a4b; background: radial-gradient(ellipse at center, #1d1924 0%, #100e15 73%); touch-action: manipulation; }
+.target-dot { position: absolute; width: 42px; height: 42px; border: 5px solid #f6a17b; border-radius: 50%; background: #c95971; box-shadow: 0 0 0 4px #f6a17b33; touch-action: manipulation; }
+.score-strip { margin-bottom: 9px; color: #aaa3b1; font: 10px var(--mono); }
+.sudoku-board { display: grid; grid-template-columns: repeat(9, minmax(25px, 37px)); border: 2px solid #8e819d; }
+.sudoku-cell { width: 100%; aspect-ratio: 1; padding: 0; border: 0; border-right: 1px solid #393440; border-bottom: 1px solid #393440; background: #17141d; color: #f5f2f8; font: 14px var(--display); }
+.sudoku-cell:nth-child(3n) { border-right: 2px solid #756b80; }
+.sudoku-cell:nth-child(n+19):nth-child(-n+27), .sudoku-cell:nth-child(n+46):nth-child(-n+54) { border-bottom: 2px solid #756b80; }
+.sudoku-cell.given { color: #a49cac; background: #211d28; font-weight: 700; }
+.sudoku-cell.selected { background: #41354f; color: white; }
+.connect-board { display: grid; grid-template-columns: repeat(7, 42px); gap: 5px; padding: 9px; background: #20233c; }
+.connect-cell { width: 42px; height: 42px; padding: 0; border: 0; border-radius: 50%; background: #12111a; touch-action: manipulation; }
+.connect-cell.red { background: #f27b76; box-shadow: inset 0 0 0 2px #ffc1a8; }
+.connect-cell.yellow { background: #f2c56f; box-shadow: inset 0 0 0 2px #fff0ae; }
+.chess-board { display: grid; grid-template-columns: repeat(4, minmax(49px, 66px)); border: 2px solid #aa9dba; }
+.chess-cell { display: grid; place-items: center; aspect-ratio: 1; padding: 0; border: 0; font-size: 32px; touch-action: manipulation; }
+.chess-cell.light { background: #d2c6d6; color: #211a2b; }
+.chess-cell.dark { background: #73627f; color: #fff; }
+.chess-cell.selected { box-shadow: inset 0 0 0 4px #ffae73; }
+.chess-cell.hint { box-shadow: inset 0 0 0 4px #98e3b8; }
+.game-controls .wide { padding: 0 12px; font-size: 11px; }
+@media (max-width: 420px) {
+  .sudoku-board { grid-template-columns: repeat(9, minmax(25px, 1fr)); width: 100%; max-width: 342px; }
+  .sudoku-cell { font-size: 12px; }
+  .connect-board { grid-template-columns: repeat(7, min(10vw, 38px)); gap: 3px; padding: 6px; }
+  .connect-cell { width: min(10vw,38px); height: min(10vw,38px); }
+  .chess-cell { font-size: 26px; }
+}
