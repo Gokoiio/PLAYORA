@@ -35,7 +35,7 @@ function renderHome() {
         <h1>Play something<br><span>good.</span></h1>
         <p>Little games for the in-between moments. No downloads, no accounts — just press play.</p>
         <a class="button button-primary hero-cta" href="#/game/${featured.id}">Play today’s pick <span aria-hidden="true">↗</span></a>
-        <div class="hero-meta"><span>15 games</span><i></i><span>Free, forever</span><i></i><span>Made for every screen</span></div>
+        <div class="hero-meta"><span>${games.length} games</span><i></i><span>Free, forever</span><i></i><span>Made for every screen</span></div>
       </div>
       <a class="featured-art art-${featured.color}" href="#/game/${featured.id}" aria-label="Play ${featured.title}">
         <span class="feature-kicker">TODAY’S PICK <b>✦</b></span><span class="feature-ship">✦</span>
@@ -104,7 +104,7 @@ function renderStats() {
     ["first-win", "A nice little win", "Win your first game."]
   ];
   app.innerHTML = `${header()}<main class="stats-shell"><a class="back-link" href="#/">← BACK TO DISCOVER</a><div class="stats-title"><span class="eyebrow">YOUR ARCADE, YOUR STORY</span><h1>Player stats<span>.</span></h1><p>A little record of all the fun you’ve had here.</p></div>
-    <div class="stat-cards"><article><span>GAMES PLAYED</span><strong>${store.gamesPlayed}</strong><small>and counting</small></article><article><span>TIME PLAYED</span><strong>${minutes}<em> min</em></strong><small>right here in Playora</small></article><article><span>GAMES TRIED</span><strong>${playedGames.length}<em> / 15</em></strong><small>explore them all</small></article><article><span>WINS</span><strong>${store.wins}</strong><small>you’ve got this</small></article></div>
+    <div class="stat-cards"><article><span>GAMES PLAYED</span><strong>${store.gamesPlayed}</strong><small>and counting</small></article><article><span>TIME PLAYED</span><strong>${minutes}<em> min</em></strong><small>right here in Playora</small></article><article><span>GAMES TRIED</span><strong>${playedGames.length}<em> / ${games.length}</em></strong><small>explore them all</small></article><article><span>WINS</span><strong>${store.wins}</strong><small>you’ve got this</small></article></div>
     <section class="stats-section">${sectionHeading("Your best scores", "PERSONAL RECORDS")}${playedGames.length ? `<div class="score-list">${playedGames.sort((a,b) => gameRecord(b.id).best - gameRecord(a.id).best).map(game => `<a class="score-row" href="#/game/${game.id}"><span class="score-icon">${game.art}</span><span class="score-name">${escapeHTML(game.title)}<small>${gameRecord(game.id).played} plays</small></span><strong>${gameRecord(game.id).best}</strong><span class="score-arrow">↗</span></a>`).join("")}</div>` : `<div class="empty-state"><span>✦</span><h2>Your story starts here</h2><p>Play a game and your personal bests will show up here.</p><a class="button button-primary" href="#/">Find a game</a></div>`}</section>
     <section class="stats-section">${sectionHeading("Little milestones", "ACHIEVEMENTS")}<div class="achievement-grid">${achievements.map(([id,title,copy]) => `<article class="achievement ${store.achievements.includes(id) ? "unlocked" : ""}"><span>${store.achievements.includes(id) ? "✦" : "◇"}</span><div><strong>${title}</strong><p>${copy}</p></div><b>${store.achievements.includes(id) ? "UNLOCKED" : "LOCKED"}</b></article>`).join("")}</div></section>
   </main>`;

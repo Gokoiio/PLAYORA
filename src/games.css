@@ -46,10 +46,24 @@
 .chess-cell.selected { box-shadow: inset 0 0 0 4px #ffae73; }
 .chess-cell.hint { box-shadow: inset 0 0 0 4px #98e3b8; }
 .game-controls .wide { padding: 0 12px; font-size: 11px; }
+.tower-game { gap: 7px; }
+.tower-stats { width: min(600px, 100%); display: flex; justify-content: space-between; gap: 8px; padding: 8px 10px; border: 1px solid #393241; background: #17141d; color: #c9c1d2; font: 10px var(--mono); }
+.tower-canvas { width: min(600px, 100%); border-color: #3a493e; }
+.tower-controls { width: min(600px, 100%); display: flex; flex-wrap: wrap; justify-content: center; gap: 6px; }
+.tower-controls button { min-height: 39px; padding: 0 10px; border: 1px solid #45404b; background: #211d28; color: #e4dfea; font-size: 10px; touch-action: manipulation; }
+.tower-controls .tower-choice.selected { border-color: #b89aff; color: #d3bfff; background: #292137; }
+.tower-controls .tower-action { color: #c7b5ee; }
+.tower-controls .tower-wave { border-color: #6e9a80; color: #b5f0cc; background: #1b2a22; }
+.tower-controls button:disabled { opacity: .48; cursor: default; }
+.tower-status { margin-top: 0; min-height: 16px; }
+.tower-readout { min-height: 15px; color: #827b89; font: 9px var(--mono); text-align: center; }
 @media (max-width: 420px) {
   .sudoku-board { grid-template-columns: repeat(9, minmax(25px, 1fr)); width: 100%; max-width: 342px; }
   .sudoku-cell { font-size: 12px; }
   .connect-board { grid-template-columns: repeat(7, min(10vw, 38px)); gap: 3px; padding: 6px; }
   .connect-cell { width: min(10vw,38px); height: min(10vw,38px); }
   .chess-cell { font-size: 26px; }
+  .tower-stats { font-size: 8px; }
+  .tower-controls { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); }
+  .tower-controls button { padding: 0 4px; font-size: 9px; }
 }
