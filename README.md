@@ -1,6 +1,6 @@
 # PLAYORA
 
-Playora is a free browser arcade of 16 quick, touch-friendly mini-games. It uses vanilla JavaScript modules and CSS, with no build step, account, or external game service.
+Playora is a free browser arcade of 36 quick, touch-friendly mini-games. It uses vanilla JavaScript modules and CSS, with no build step, account, or external game service.
 
 ## Run locally
 
@@ -18,6 +18,7 @@ Then open `http://localhost:4173`. The app uses ES modules, so open it through a
 - **Puzzle:** Twenty Forty Eight, Minefield, Daily Sudoku, Slide By
 - **Reflex:** Reaction Time, Target Practice, Color Call, Echo Sequence
 - **Strategy:** Tic Tac Toe, Four in a Row, Knight's Gambit, Keep the Crossing (tower defense)
+- **New:** Orbit Weaver, Prism Shift, Pattern Pulse, Ghost Garden, Gravity Tap, Color Compass, Signal Chain, Crystal Vault, Tempo Tile, Rune Relay, Petal Path, Shadow Sort, Magnet Maze, Echo Orchard, Star Cartographer, Pocket Alchemy, Cloud Courier, Circuit Bloom, Time Crystal, Meteor Math
 
 Each game is an independent module in `src/games/`. The central registry, shared game shell, local progress storage, and reusable UI live in `src/`.
 

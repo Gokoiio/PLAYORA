@@ -14,6 +14,7 @@ import tictactoe from "./games/tictactoe.js";
 import connect from "./games/connect.js";
 import chess from "./games/chess.js";
 import towerDefense from "./games/tower-defense.js";
+import { innovativeGames } from "./games/innovative.js";
 
 export const games = [
   { id: "snake", title: "Neon Snake", category: "Arcade", description: "Grow longer, stay sharp, and don't bite your tail.", art: "🐍", color: "mint", rating: "Classic", module: snake },
@@ -31,7 +32,8 @@ export const games = [
   { id: "tictactoe", title: "Tic Tac Toe", category: "Strategy", description: "Take on a clever computer opponent.", art: "✕", color: "orange", rating: "Strategy", module: tictactoe },
   { id: "connect", title: "Four in a Row", category: "Strategy", description: "Drop four in a row before the computer does.", art: "🔴", color: "blue", rating: "Strategy", module: connect },
   { id: "chess", title: "Knight's Gambit", category: "Strategy", description: "Find the winning move in a tiny chess puzzle.", art: "♞", color: "violet", rating: "Chess puzzle", module: chess },
-  { id: "tower-defense", title: "Keep the Crossing", category: "Strategy", description: "Build a defense, upgrade your towers, and stop eight incoming waves.", art: "⬡", color: "mint", rating: "Tower defense", module: towerDefense }
+  { id: "tower-defense", title: "Keep the Crossing", category: "Strategy", description: "Build a defense, upgrade your towers, and stop eight incoming waves.", art: "⬡", color: "mint", rating: "Tower defense", module: towerDefense },
+  ...innovativeGames
 ];
 
 export const findGame = id => games.find(game => game.id === id);
