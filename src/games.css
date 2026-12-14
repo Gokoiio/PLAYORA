@@ -57,6 +57,14 @@
 .tower-controls button:disabled { opacity: .48; cursor: default; }
 .tower-status { margin-top: 0; min-height: 16px; }
 .tower-readout { min-height: 15px; color: #827b89; font: 9px var(--mono); text-align: center; }
+.innovative-game { width: min(500px, 100%); display: flex; flex-direction: column; align-items: center; }
+.innovative-prompt { min-height: 42px; max-width: 420px; margin-bottom: 14px; color: #ddd6e8; font-size: 12px; line-height: 1.5; text-align: center; }
+.innovative-grid { width: min(420px, 100%); display: grid; grid-template-columns: repeat(4, 1fr); gap: 8px; }
+.innovative-tile { aspect-ratio: 1; min-width: 0; border: 1px solid #494050; border-radius: 13px; background: linear-gradient(145deg, #292331, #17141d); color: #f7f3fa; box-shadow: 0 7px 18px #09070d55; font: 700 clamp(18px, 5vw, 27px) var(--display); transition: transform 150ms ease, border-color 150ms ease, background 150ms ease; animation: tile-arrive 260ms both; animation-delay: var(--tile-delay); touch-action: manipulation; }
+.innovative-tile:hover { border-color: #9f88c6; transform: translateY(-2px); }
+.innovative-tile:active { transform: scale(.94); }
+.innovative-tile.moving-target { border-color: #705e82; background: linear-gradient(145deg, #352941, #1a1721); }
+@keyframes tile-arrive { from { opacity: 0; transform: scale(.78) rotate(-4deg); } to { opacity: 1; transform: scale(1) rotate(0); } }
 @media (max-width: 420px) {
   .sudoku-board { grid-template-columns: repeat(9, minmax(25px, 1fr)); width: 100%; max-width: 342px; }
   .sudoku-cell { font-size: 12px; }
